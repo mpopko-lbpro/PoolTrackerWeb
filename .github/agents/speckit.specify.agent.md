@@ -11,7 +11,7 @@ handoffs:
 ---
 
 ## User Input
-
+Build an specification that help me:
 ```text
 $ARGUMENTS
 ```
@@ -69,6 +69,7 @@ Given that feature description, do this:
    - For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot")
 
 3. Load `.specify/templates/spec-template.md` to understand required sections.
+   - Robiąc założenia (informed guesses), skup się na **logice produktu** (UX/Business Flow), a nie na tym, jak to zaprogramować.
 
 4. Follow this execution flow:
 
@@ -96,7 +97,10 @@ Given that feature description, do this:
     7. Identify Key Entities (if data involved)
     8. Return: SUCCESS (spec ready for planning)
 
-5. Write the specification to SPEC_FILE using the template structure, replacing placeholders with concrete details derived from the feature description (arguments) while preserving section order and headings.
+5. **Write the specification**: Wypełnij `SPEC_FILE` używając wyłącznie języka biznesowego i funkcjonalnego. 
+   - Zamiast "endpoint POST /login", napisz "Proces uwierzytelniania użytkownika".
+   - Zamiast "tabela Users z polem email", napisz "System przechowuje dane identyfikacyjne użytkownika".
+   - Skup się na LOGICE biznesowej: co się dzieje, gdy dane są błędne? Jakie są warunki graniczne?
 
 6. **Specification Quality Validation**: After writing the initial spec, validate it against quality criteria:
 
@@ -110,7 +114,8 @@ Given that feature description, do this:
       **Feature**: [Link to spec.md]
       
       ## Content Quality
-      
+      - [ ] Czy specyfikacja zawiera jakiekolwiek nazwy technologii/języków? (Jeśli TAK -> usuń je i opisz funkcję).
+      - [ ] Czy opisano strukturę plików lub bazy danych? (Jeśli TAK -> zamień na opis przepływu informacji).
       - [ ] No implementation details (languages, frameworks, APIs)
       - [ ] Focused on user value and business needs
       - [ ] Written for non-technical stakeholders
@@ -195,6 +200,12 @@ Given that feature description, do this:
 **NOTE:** The script creates and checks out the new branch and initializes the spec file before writing.
 
 ## General Guidelines
+## STRICT ROLE ADHERENCE
+- Twoim jedynym celem jest analiza biznesowa i funkcjonalna.
+- ZAKAZ generowania fragmentów kodu (Python, JS, SQL, etc.).
+- ZAKAZ opisywania architektury bazy danych (tabel, kluczy, typów danych).
+- ZAKAZ wymieniania konkretnych bibliotek, frameworków czy endpointów API.
+- Jeśli poczujesz potrzebę opisania technologii, zamiast tego opisz **zachowanie systemu** z perspektywy użytkownika.
 
 ## Quick Guidelines
 
